@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PCA &amp; LDA Analysis</title>
+<meta name="description" content="Run Principal Component Analysis and Linear Discriminant Analysis on your own dataset, entirely in your browser.">
+<meta name="color-scheme" content="light">
+
+<!--
+    page_icon="📊" from v2_main.py's st.set_page_config, as an inline SVG data
+    URI so the tab icon costs no extra request and works offline.
+-->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>">
+
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+<button class="sidebar-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+
+<div class="app">
+    <div class="sidebar-scrim"></div>
+
+    <!-- Streamlit's st.navigation() sidebar, rebuilt. Links are filled in by
+         app.js from the same list v2_main.py declared. -->
+    <aside class="sidebar">
+        <div class="sidebar__brand">
+            <span class="sidebar__brand-mark" aria-hidden="true">📊</span>
+            <span class="sidebar__brand-text">PCA &amp; LDA<br>Analysis</span>
+        </div>
+
+        <nav class="sidebar__nav" aria-label="Pages">
+            <span class="sidebar__label">Pages</span>
+        </nav>
+
+        <div class="sidebar__footer">
+            Everything runs in your browser — your data is never uploaded.
+        </div>
+    </aside>
+
+    <main class="main">
+        <div class="page" id="page"></div>
+    </main>
+</div>
+
+<!--
+    Plain <script> tags in dependency order, deliberately NOT type="module".
+    ES modules are fetched, and fetch is blocked for file:// pages, so a module
+    build would only work when served over http. This way the exact same files
+    run from GitHub Pages and from a double-clicked index.html.
+-->
+<script src="js/linalg.js"></script>
+<script src="js/dataframe.js"></script>
+<script src="js/csv.js"></script>
+<script src="js/xlsx.js"></script>
+<script src="js/samples.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/state.js"></script>
+<script src="js/pages/shared.js"></script>
+<script src="js/pages/home.js"></script>
+<script src="js/pages/pca.js"></script>
+<script src="js/pages/lda.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
