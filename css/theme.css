@@ -1,0 +1,151 @@
+/* ============================================================================
+   theme.css
+   Every value in this file is a direct port of v2_web/.streamlit/config.toml.
+   Nothing here is invented: if config.toml changes, only this file changes.
+   ========================================================================= */
+
+/* ------------------------------------------------------------------ */
+/* Fonts -- these are the exact same .ttf files that lived in          */
+/* v2_web/static/, copied into assets/fonts/. They are loaded locally  */
+/* so the site never reaches out to a CDN (works offline + on Pages).  */
+/* ------------------------------------------------------------------ */
+
+@font-face {
+    font-family: "SpaceGrotesk";
+    src: url("../assets/fonts/SpaceGrotesk-VariableFont_wght.ttf") format("truetype-variations"),
+         url("../assets/fonts/SpaceGrotesk-VariableFont_wght.ttf") format("truetype");
+    font-weight: 300 700;           /* variable font: one file covers the range */
+    font-style: normal;
+    font-display: swap;
+}
+
+/* config.toml declared four SpaceMono faces (regular/bold x roman/italic) */
+@font-face {
+    font-family: "SpaceMono";
+    src: url("../assets/fonts/SpaceMono-Regular.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: "SpaceMono";
+    src: url("../assets/fonts/SpaceMono-Bold.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+}
+@font-face {
+    font-family: "SpaceMono";
+    src: url("../assets/fonts/SpaceMono-Italic.ttf") format("truetype");
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: "SpaceMono";
+    src: url("../assets/fonts/SpaceMono-BoldItalic.ttf") format("truetype");
+    font-style: italic;
+    font-weight: 700;
+    font-display: swap;
+}
+
+:root {
+    /* ---------------- [theme] block of config.toml ---------------- */
+    --primary-color: #cb785c;             /* primaryColor            */
+    --background-color: #fdfdf8;          /* backgroundColor         */
+    --secondary-background-color: #ecebe3;/* secondaryBackgroundColor*/
+    --text-color: #3d3a2a;                /* textColor               */
+    --link-color: #3d3a2a;                /* linkColor               */
+    --border-color: #d3d2ca;              /* borderColor             */
+    --base-radius: 0.75rem;               /* baseRadius              */
+    --button-radius: 9999px;              /* buttonRadius = "full"   */
+    --code-background-color: #ecebe4;     /* codeBackgroundColor     */
+    --code-font-size: 0.75rem;            /* codeFontSize            */
+
+    /* font = "SpaceGrotesk", codeFont = "SpaceMono".                 */
+    /* The fallbacks matter: browsers opening index.html straight off */
+    /* the disk (file://) sometimes refuse to load local @font-face,  */
+    /* and the page still has to look right when that happens.        */
+    --font: "SpaceGrotesk", "Space Grotesk", ui-sans-serif, system-ui,
+            "Segoe UI", Helvetica, Arial, sans-serif;
+    --code-font: "SpaceMono", "Space Mono", ui-monospace, "Cascadia Mono",
+                 Consolas, "Courier New", monospace;
+
+    /* headingFontWeights = [600, 500, 500, 500, 500, 500] */
+    --h1-weight: 600;
+    --h2-weight: 500;
+    --h3-weight: 500;
+    --h4-weight: 500;
+    --h5-weight: 500;
+    --h6-weight: 500;
+
+    /* headingFontSizes = ["3rem", "2rem"]; h3-h6 keep Streamlit defaults */
+    --h1-size: 3rem;
+    --h2-size: 2rem;
+    --h3-size: 1.75rem;
+    --h4-size: 1.5rem;
+    --h5-size: 1.25rem;
+    --h6-size: 1rem;
+
+    /* ------------- [theme.sidebar] block of config.toml ------------ */
+    --sidebar-background-color: #f0f0ec;
+    --sidebar-secondary-background-color: #ecebe3;
+    --sidebar-h1-size: 1.6rem;
+    --sidebar-h2-size: 1.4rem;
+    --sidebar-h3-size: 1.2rem;
+    --dataframe-header-background-color: #e4e4e0;
+
+    /* ---------------- derived tokens (not in config) --------------- */
+    /* Tints of primaryColor / textColor, used for hover + focus states. */
+    --primary-soft: rgba(203, 120, 92, 0.14);
+    --primary-softer: rgba(203, 120, 92, 0.07);
+    --primary-dark: #a85c43;              /* darker terracotta for text on light */
+    --text-muted: #6f6a56;                /* st.caption grey, tuned to the palette */
+    --text-faint: #918c78;
+    --surface: #ffffff;
+    --shadow-sm: 0 1px 2px rgba(61, 58, 42, 0.05);
+    --shadow-md: 0 4px 14px rgba(61, 58, 42, 0.08);
+    --shadow-lg: 0 12px 32px rgba(61, 58, 42, 0.12);
+
+    /* st.info() card colours, kept inside the palette rather than */
+    /* Streamlit's stock blue so the page reads as one design.     */
+    --info-bg: #e8eef2;
+    --info-border: #7fa8bd;
+
+    --warn-bg: #f7ecd9;
+    --warn-border: #d9a441;
+
+    /* Motion. Every transition in the app references these, so */
+    /* prefers-reduced-motion can switch all of them off at once. */
+    --dur-fast: 120ms;
+    --dur: 200ms;
+    --dur-slow: 380ms;
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --ease-out-back: cubic-bezier(0.34, 1.3, 0.64, 1);
+
+    --sidebar-width: 17.5rem;
+    --content-max: 82rem;
+}
+
+/* ---------------------------------------------------------------- */
+/* Accessibility: honour the OS "reduce motion" setting everywhere.  */
+/* ---------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --dur-fast: 0.01ms;
+        --dur: 0.01ms;
+        --dur-slow: 0.01ms;
+    }
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        /* The stagger delays must go too. Without this, a reduced-motion
+           visitor would stare at invisible content for up to 320ms while the
+           delay ticks down. */
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
